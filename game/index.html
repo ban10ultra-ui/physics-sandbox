@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WRECKYARD — a physics sandbox</title>
+<style>
+  :root {
+    --ink: #1d2733;
+    --panel: rgba(16, 24, 34, 0.88);
+    --panel-soft: rgba(16, 24, 34, 0.66);
+    --accent: #ffb340;
+    --accent-dark: #e08f00;
+    --text: #f2f6fa;
+    --muted: #b9c6d2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1620; font-family: "Trebuchet MS", Verdana, sans-serif; color: var(--text); }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #game { width: 1280px; height: 720px; max-width: 100vw; max-height: 100vh; display: block; touch-action: none; background: #a8d8f8; }
+  .bar { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; background: var(--panel); border-radius: 12px; padding: 6px 8px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); z-index: 5; }
+  #topbar { top: 10px; max-width: 1240px; flex-wrap: wrap; justify-content: center; }
+  #toolbar { bottom: 10px; max-width: 1240px; flex-wrap: wrap; justify-content: center; }
+  .bar button, .bar select { font: inherit; font-size: 13px; color: var(--text); background: #26313f; border: 1px solid #3d4c5e; border-radius: 8px; padding: 6px 9px; cursor: pointer; }
+  .bar button:hover, .bar select:hover { background: #324152; }
+  .bar button.active { background: var(--accent); color: #221a05; border-color: var(--accent-dark); font-weight: bold; }
+  .bar button b { color: var(--accent); font-size: 11px; margin-right: 3px; }
+  .bar button.active b { color: #221a05; }
+  .chip { font-size: 13px; font-weight: bold; color: var(--text); background: #26313f; border: 1px solid #3d4c5e; border-radius: 8px; padding: 6px 9px; white-space: nowrap; }
+  .chip.score { color: var(--accent); }
+  #brand { font-size: 15px; font-weight: bold; letter-spacing: 1px; color: var(--accent); white-space: nowrap; }
+  #message { position: absolute; top: 118px; left: 50%; transform: translateX(-50%); background: var(--panel-soft); border-radius: 10px; padding: 8px 16px; font-size: 15px; z-index: 5; max-width: 900px; text-align: center; }
+  #challenge { position: absolute; top: 160px; left: 50%; transform: translateX(-50%); background: rgba(46, 90, 52, 0.92); border: 1px solid #6fbf73; border-radius: 10px; padding: 7px 14px; font-size: 14px; z-index: 5; max-width: 900px; text-align: center; }
+  #titlecard { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%); font-size: 84px; font-weight: bold; letter-spacing: 6px; color: #fff; text-shadow: 0 4px 0 #b07a3f, 0 8px 24px rgba(0, 0, 0, 0.45); z-index: 4; }
+  #caption { position: absolute; top: calc(34% + 64px); left: 50%; transform: translateX(-50%); font-size: 19px; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); z-index: 4; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="WRECKYARD: build towers, bridges and vehicles from wood, steel and glass, then knock them down with wrecking balls and bombs"></canvas>
+  <div id="topbar" class="bar">
+    <span id="brand">WRECKYARD</span>
+    <span id="score" class="chip score">Score 0 · Broken 0</span>
+    <span id="parts" class="chip">0 parts</span>
+    <button id="mode-sandbox" title="Free build">Sandbox</button>
+    <button id="mode-bridge" title="Span the pit for the boulder">🌉 Bridge</button>
+    <button id="mode-topple" title="Knock the tower down">🗼 Topple</button>
+    <button id="mode-shelter" title="Protect the egg from the anvil">🥚 Shelter</button>
+    <select id="gravity" title="Gravity">
+      <option value="moon">🌙 Moon</option>
+      <option value="earth" selected>🌍 Earth</option>
+      <option value="jupiter">🪐 Jupiter</option>
+      <option value="flip">🙃 Flip</option>
+    </select>
+    <button id="pause" title="Space">⏸ Pause</button>
+    <button id="undo" title="U">↩ Undo</button>
+    <button id="clear" title="C">🧹 Clear</button>
+    <button id="reset" title="R">🔄 Reset</button>
+    <button id="mute" title="M">🔊 Sound</button>
+  </div>
+  <div id="message" hidden></div>
+  <div id="challenge" hidden></div>
+  <div id="titlecard" hidden></div>
+  <div id="caption" hidden></div>
+  <div id="toolbar" class="bar"></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
