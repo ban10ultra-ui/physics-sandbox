@@ -1,0 +1,8 @@
+WRECKYARD — physics sandbox game
+Built for the make.fun bounty "Make the best physics sandbox game".
+
+Build: main.ts (Node 22, standard library only) copies game/ and
+screenshots/ to /output and writes /output/dossier.json.
+Run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+Play: node serve.ts, then open http://localhost:8080
+License: MIT
